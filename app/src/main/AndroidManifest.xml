@@ -37,7 +37,16 @@
             </intent-filter>
         </activity>
 
-        <receiver android:name=".StartOnBoot">
+        <!-- 2026-12-31 Joy Ziteng https://github.com/joyziteng
+             "Start on boot": https://github.com/tongclement/Safely-Overcome-Covid19-IBeacon-AndroidandServer/issues/22
+             The relative name `.StartOnBoot` resolved against the manifest package
+             `com.clement.beaconwithoracletrainingvideo`, where the class does not
+             exist (it lives in `com.clement.ibtracker`), so BOOT_COMPLETED hit a
+             ClassNotFoundException and the service never started. The fully qualified
+             name fixes that; `exported` is required once targetSdk reaches 31. -->
+        <receiver
+            android:name="com.clement.ibtracker.StartOnBoot"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.QUICKBOOT_POWERON" />
